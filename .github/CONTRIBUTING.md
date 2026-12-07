@@ -6,6 +6,7 @@ Thanks for your interest in contributing. Before opening a pull request, please 
 
 Loading UI is a TanStack Start project with a component registry and docs site.
 
+- We use Node.js 26, pinned in `.nvmrc`.
 - We use [Bun](https://bun.sh) for package management and scripts.
 - We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) for linting.
 - We use [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for formatting.
