@@ -78,5 +78,8 @@
     "typescript": "^6.0.2",
     "vite": "^8",
     "wrangler": "^4.133.0"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
