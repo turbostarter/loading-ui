@@ -61,11 +61,9 @@ export const SponsorCard = ({
 };
 
 const SPONSOR_CHECKOUT_LINKS = {
-  diamond:
-    "https://turbostarter.lemonsqueezy.com/checkout/buy/3a95e025-f05f-4dcf-bd51-5dbb4b87fd1e?enabled=1586301",
-  gold: "https://turbostarter.lemonsqueezy.com/checkout/buy/cb7953d5-778d-4a0d-98a1-1bcc68ace60d?enabled=1586296",
-  silver:
-    "https://turbostarter.lemonsqueezy.com/checkout/buy/e309dd4f-a685-40eb-a364-d4c62ed2d98e?enabled=1586280",
+  diamond: "https://buy.stripe.com/cNidR90xFgXvetTfSEeAg06",
+  gold: "https://buy.stripe.com/8x214n6W3az7bhHaykeAg05",
+  silver: "https://buy.stripe.com/6oU28reovdLjfxXeOAeAg04",
 } as const;
 
 export const AdvertiseCta = ({ tier }: { tier: SponsorTier }) => {
