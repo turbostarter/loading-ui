@@ -14,7 +14,8 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { Check, ChevronDown, Copy, X } from "lucide-react";
+import * as React from "react";
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
@@ -153,14 +154,25 @@ const menuItems = {
 
 export function DocsCopyPage({ url }: { url: string }) {
   const { copyToClipboard, isCopied } = useCopyToClipboard();
+  const [hasFailed, setHasFailed] = React.useState(false);
 
   const copyPage = async () => {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Failed to load markdown (${response.status})`);
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Failed to load markdown (${response.status})`);
+      }
+
+      if (await copyToClipboard(await response.text())) {
+        return;
+      }
+    } catch {
+      // Network failures (offline, blocked requests) are expected here;
+      // show them in the button instead of leaking an unhandled rejection.
     }
 
-    await copyToClipboard(await response.text());
+    setHasFailed(true);
+    setTimeout(() => setHasFailed(false), 2000);
   };
 
   const trigger = (
@@ -183,8 +195,8 @@ export function DocsCopyPage({ url }: { url: string }) {
           className="h-8 gap-2 shadow-none md:text-[0.8rem]"
           onClick={() => void copyPage()}
         >
-          {isCopied ? <Check /> : <Copy />}
-          Copy Page
+          {hasFailed ? <X /> : isCopied ? <Check /> : <Copy />}
+          {hasFailed ? "Couldn't copy" : "Copy Page"}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger render={trigger} className="hidden sm:flex" />
