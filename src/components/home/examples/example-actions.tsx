@@ -11,7 +11,8 @@ import { track } from "@/lib/analytics/client";
 import { Icons } from "@/components/common/icons";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { Button } from "@/components/ui/button";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
+import * as React from "react";
 
 async function fetchRegistrySource(name: string) {
   const response = await fetch(`/r/${name}.json`);
@@ -28,6 +29,20 @@ async function fetchRegistrySource(name: string) {
 
 export const CopyComponent = ({ name }: { name: string }) => {
   const { isCopied, copyToClipboard } = useCopyToClipboard();
+  const [hasFailed, setHasFailed] = React.useState(false);
+
+  const copyComponent = async () => {
+    try {
+      const content = await fetchRegistrySource(name);
+      if (await copyToClipboard(content)) {
+        track("component_source_copied", { name });
+        return;
+      }
+    } catch {}
+
+    setHasFailed(true);
+    setTimeout(() => setHasFailed(false), 2000);
+  };
 
   return (
     <Tooltip>
@@ -38,18 +53,16 @@ export const CopyComponent = ({ name }: { name: string }) => {
             size="icon"
             className="bg-secondary static size-9"
             aria-label="Copy component"
-            onClick={async () => {
-              const content = await fetchRegistrySource(name);
-              await copyToClipboard(content);
-              track("component_source_copied", { name });
-            }}
+            onClick={() => void copyComponent()}
           >
             <span className="sr-only">Copy component</span>
-            {isCopied ? <Check /> : <Copy />}
+            {hasFailed ? <X /> : isCopied ? <Check /> : <Copy />}
           </Button>
         }
       />
-      <TooltipContent sideOffset={8}>Copy component</TooltipContent>
+      <TooltipContent sideOffset={8}>
+        {hasFailed ? "Couldn't copy component" : "Copy component"}
+      </TooltipContent>
     </Tooltip>
   );
 };
