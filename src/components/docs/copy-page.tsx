@@ -166,10 +166,7 @@ export function DocsCopyPage({ url }: { url: string }) {
       if (await copyToClipboard(await response.text())) {
         return;
       }
-    } catch {
-      // Network failures (offline, blocked requests) are expected here;
-      // show them in the button instead of leaking an unhandled rejection.
-    }
+    } catch {}
 
     setHasFailed(true);
     setTimeout(() => setHasFailed(false), 2000);
