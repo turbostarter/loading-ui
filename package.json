@@ -49,7 +49,7 @@
     "lucide-react": "^1.28.0",
     "motion": "^12.43.0",
     "posthog-js": "^1.467.18",
-    "posthog-node": "^5.52.4",
+    "posthog-node": "^6.14.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.88.0",
