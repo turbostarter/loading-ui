@@ -40,7 +40,6 @@
     "@tanstack/react-start": "^1.169.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cn": "^0.3.0",
     "envin": "^1.3.1",
     "fumadocs-core": "16.14.0",
     "fumadocs-mdx": "15.2.1",
