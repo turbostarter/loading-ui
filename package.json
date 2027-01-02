@@ -48,7 +48,7 @@
     "lru-cache": "^11.5.2",
     "lucide-react": "^1.28.0",
     "motion": "^12.43.0",
-    "posthog-js": "^1.433.10",
+    "posthog-js": "^1.467.18",
     "posthog-node": "^5.52.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
