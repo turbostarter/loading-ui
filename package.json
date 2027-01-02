@@ -74,7 +74,7 @@
     "oxlint": "1.80.0",
     "oxlint-tsgolint": "7.1.2000",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8",
     "wrangler": "^4.133.0"
   },
